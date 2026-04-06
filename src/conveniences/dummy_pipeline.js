@@ -44,6 +44,7 @@ export const DummyPipeline = class DummyPipeline {
             unscaled_radius: 2 * this.settings.SIGMA,
             brightness: this.settings.BRIGHTNESS,
             corner_radius_unscaled: typeof this.settings.CORNER_RADIUS !== 'undefined' ? this.settings.CORNER_RADIUS : 12,
+            refraction_strength: typeof this.settings.REFRACTION_STRENGTH !== 'undefined' ? this.settings.REFRACTION_STRENGTH : 0.0,
         });
 
         this.actor_destroy_id = this.actor.connect(
@@ -79,6 +80,9 @@ export const DummyPipeline = class DummyPipeline {
         this._corner_radius_changed_id = this.settings.settings.connect(
             'changed::corner-radius', () => this.effect.corner_radius_unscaled = this.settings.CORNER_RADIUS
         );
+        this._refraction_strength_changed_id = this.settings.settings.connect(
+            'changed::refraction-strength', () => this.effect.refraction_strength = this.settings.REFRACTION_STRENGTH
+        );
     }
 
     repaint_effect() {
@@ -98,9 +102,12 @@ export const DummyPipeline = class DummyPipeline {
             this.settings.settings.disconnect(this._brightness_changed_id);
         if (this._corner_radius_changed_id)
             this.settings.settings.disconnect(this._corner_radius_changed_id);
+        if (this._refraction_strength_changed_id)
+            this.settings.settings.disconnect(this._refraction_strength_changed_id);
         delete this._sigma_changed_id;
         delete this._brightness_changed_id;
         delete this._corner_radius_changed_id;
+        delete this._refraction_strength_changed_id;
     }
 
     /// Do nothing for this dummy pipeline.

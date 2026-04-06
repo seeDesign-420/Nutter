@@ -57,6 +57,27 @@
             </child>
           </object>
         </child>
+
+        <child>
+          <object class="AdwActionRow" id="overview_refraction_strength_row">
+            <property name="title" translatable="yes">Lens Refraction</property>
+            <property name="subtitle" translatable="yes">Amount of barrel lens distortion (liquid glass effect).</property>
+            <property name="activatable-widget">overview_refraction_strength_scale</property>
+            <property name="sensitive" bind-source="overview_blur" bind-property="state" bind-flags="sync-create" />
+
+            <child>
+              <object class="GtkScale" id="overview_refraction_strength_scale">
+                <property name="valign">center</property>
+                <property name="hexpand">true</property>
+                <property name="width-request">200px</property>
+                <property name="draw-value">true</property>
+                <property name="value-pos">right</property>
+                <property name="digits">2</property>
+                <property name="adjustment">overview_refraction_strength</property>
+              </object>
+            </child>
+          </object>
+        </child>
       </object>
     </child>
 
@@ -148,6 +169,27 @@
             </child>
           </object>
         </child>
+
+        <child>
+          <object class="AdwActionRow" id="appfolder_refraction_strength_row">
+            <property name="title" translatable="yes">Lens Refraction</property>
+            <property name="subtitle" translatable="yes">Amount of barrel lens distortion (liquid glass effect).</property>
+            <property name="activatable-widget">appfolder_refraction_strength_scale</property>
+            <property name="sensitive" bind-source="appfolder_blur" bind-property="state" bind-flags="sync-create" />
+
+            <child>
+              <object class="GtkScale" id="appfolder_refraction_strength_scale">
+                <property name="valign">center</property>
+                <property name="hexpand">true</property>
+                <property name="width-request">200px</property>
+                <property name="draw-value">true</property>
+                <property name="value-pos">right</property>
+                <property name="digits">2</property>
+                <property name="adjustment">appfolder_refraction_strength</property>
+              </object>
+            </child>
+          </object>
+        </child>
       </object>
     </child>
   </template>
@@ -193,5 +235,17 @@
     <property name="lower">0</property>
     <property name="upper">100</property>
     <property name="step-increment">1</property>
+  </object>
+
+  <object class="GtkAdjustment" id="overview_refraction_strength">
+    <property name="lower">0.0</property>
+    <property name="upper">2.0</property>
+    <property name="step-increment">0.01</property>
+  </object>
+
+  <object class="GtkAdjustment" id="appfolder_refraction_strength">
+    <property name="lower">0.0</property>
+    <property name="upper">2.0</property>
+    <property name="step-increment">0.01</property>
   </object>
 </interface>

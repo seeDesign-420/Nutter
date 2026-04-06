@@ -156,6 +156,11 @@
             <default>0</default>
             <summary>Radius for the corner rounding effect</summary>
         </key>
+        <!-- REFRACTION STRENGTH -->
+        <key type="d" name="refraction-strength">
+            <default>0.0</default>
+            <summary>Strength of the barrel lens refraction effect (0.0 = off, 2.0 = max)</summary>
+        </key>
     </schema>
 
     <!-- APPFOLDER -->
@@ -205,6 +210,11 @@
         <key type="i" name="corner-radius">
             <default>24</default>
             <summary>Radius for the corner rounding effect</summary>
+        </key>
+        <!-- REFRACTION STRENGTH -->
+        <key type="d" name="refraction-strength">
+            <default>0.0</default>
+            <summary>Strength of the barrel lens refraction effect (0.0 = off, 2.0 = max)</summary>
         </key>
     </schema>
 
@@ -286,6 +296,11 @@
             <default>0</default>
             <summary>Radius for the corner rounding effect</summary>
         </key>
+        <!-- REFRACTION STRENGTH -->
+        <key type="d" name="refraction-strength">
+            <default>0.0</default>
+            <summary>Strength of the barrel lens refraction effect (0.0 = off, 2.0 = max)</summary>
+        </key>
     </schema>
 
     <!-- DASH TO DOCK -->
@@ -355,6 +370,11 @@
         <key type="i" name="corner-radius">
             <default>12</default>
             <summary>Radius for the corner rounding effect</summary>
+        </key>
+        <!-- REFRACTION STRENGTH -->
+        <key type="d" name="refraction-strength">
+            <default>0.0</default>
+            <summary>Strength of the barrel lens refraction effect (0.0 = off, 2.0 = max)</summary>
         </key>
     </schema>
 
@@ -430,6 +450,11 @@
         <key type="i" name="corner-radius">
             <default>12</default>
             <summary>Radius for the corner rounding effect</summary>
+        </key>
+        <!-- REFRACTION STRENGTH -->
+        <key type="d" name="refraction-strength">
+            <default>0.0</default>
+            <summary>Strength of the barrel lens refraction effect (0.0 = off, 2.0 = max)</summary>
         </key>
     </schema>
 

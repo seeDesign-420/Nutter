@@ -34,6 +34,8 @@ export const Applications = GObject.registerClass({
         'brightness',
         'corner_radius_row',
         'corner_radius',
+        'refraction_strength_row',
+        'refraction_strength',
         'opacity',
         'dynamic_opacity',
         'blur_on_overview',
@@ -80,6 +82,10 @@ export const Applications = GObject.registerClass({
         );
         this.preferences.applications.settings.bind(
             'corner-radius', this._corner_radius, 'value',
+            Gio.SettingsBindFlags.DEFAULT
+        );
+        this.preferences.applications.settings.bind(
+            'refraction-strength', this._refraction_strength, 'value',
             Gio.SettingsBindFlags.DEFAULT
         );
 

@@ -11,13 +11,19 @@ export const Overview = GObject.registerClass({
         'overview_blur',
         'pipeline_choose_row',
         'overview_style_components',
+        'overview_corner_radius_row',
         'overview_corner_radius',
+        'overview_refraction_strength_row',
+        'overview_refraction_strength',
 
         'appfolder_blur',
         'appfolder_sigma',
         'appfolder_brightness',
+        'appfolder_style_dialogs',
+        'appfolder_corner_radius_row',
         'appfolder_corner_radius',
-        'appfolder_style_dialogs'
+        'appfolder_refraction_strength_row',
+        'appfolder_refraction_strength'
     ],
 }, class Overview extends Adw.PreferencesPage {
     constructor(preferences, pipelines_manager, pipelines_page) {
@@ -44,6 +50,10 @@ export const Overview = GObject.registerClass({
             'corner-radius', this._overview_corner_radius, 'value',
             Gio.SettingsBindFlags.DEFAULT
         );
+        this.preferences.overview.settings.bind(
+            'refraction-strength', this._overview_refraction_strength, 'value',
+            Gio.SettingsBindFlags.DEFAULT
+        );
 
         this.preferences.appfolder.settings.bind(
             'blur', this._appfolder_blur, 'active',
@@ -63,6 +73,10 @@ export const Overview = GObject.registerClass({
         );
         this.preferences.appfolder.settings.bind(
             'corner-radius', this._appfolder_corner_radius, 'value',
+            Gio.SettingsBindFlags.DEFAULT
+        );
+        this.preferences.appfolder.settings.bind(
+            'refraction-strength', this._appfolder_refraction_strength, 'value',
             Gio.SettingsBindFlags.DEFAULT
         );
     }

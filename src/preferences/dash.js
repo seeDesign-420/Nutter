@@ -18,6 +18,8 @@ export const Dash = GObject.registerClass({
         'brightness',
         'corner_radius_row',
         'corner_radius',
+        'refraction_strength_row',
+        'refraction_strength',
         'override_background',
         'style_dash_to_dock',
         'unblur_in_overview'
@@ -58,6 +60,10 @@ export const Dash = GObject.registerClass({
         );
         this.preferences.dash_to_dock.settings.bind(
             'corner-radius', this._corner_radius, 'value',
+            Gio.SettingsBindFlags.DEFAULT
+        );
+        this.preferences.dash_to_dock.settings.bind(
+            'refraction-strength', this._refraction_strength, 'value',
             Gio.SettingsBindFlags.DEFAULT
         );
         this.preferences.dash_to_dock.settings.bind(

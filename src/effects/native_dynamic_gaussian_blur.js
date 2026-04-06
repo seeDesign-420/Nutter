@@ -5,7 +5,8 @@ const St = await utils.import_in_shell_only('gi://St');
 const Shell = await utils.import_in_shell_only('gi://Shell');
 
 const DEFAULT_PARAMS = {
-    unscaled_radius: 30, brightness: 0.6, corner_radius_unscaled: 0
+    unscaled_radius: 30, brightness: 0.6, corner_radius_unscaled: 0,
+    refraction_strength: 0.0
 };
 
 
@@ -15,7 +16,8 @@ export const NativeDynamicBlurEffect = utils.IS_IN_PREFERENCES ?
         GTypeName: "NativeDynamicBlurEffect"
     }, class NativeDynamicBlurEffect extends Shell.BlurEffect {
         constructor(params) {
-            const { unscaled_radius, brightness, corner_radius_unscaled, ...parent_params } = params;
+            const { unscaled_radius, brightness, corner_radius_unscaled,
+                refraction_strength, ...parent_params } = params;
             super({ ...parent_params, mode: Shell.BlurMode.BACKGROUND });
 
             this._theme_context = St.ThemeContext.get_for_stage(global.stage);
@@ -52,4 +54,6 @@ export const NativeDynamicBlurEffect = utils.IS_IN_PREFERENCES ?
             this._corner_radius_unscaled = value;
             this.corner_radius = value * this._theme_context.scale_factor;
         }
+
+
     });
