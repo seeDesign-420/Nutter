@@ -10,16 +10,20 @@ export const Other = GObject.registerClass({
     InternalChildren: [
         'lockscreen_blur',
         'lockscreen_pipeline_choose_row',
+        'lockscreen_corner_radius',
 
         'screenshot_blur',
         'screenshot_pipeline_choose_row',
+        'screenshot_corner_radius',
 
         'window_list_blur',
         'window_list_sigma',
         'window_list_brightness',
+        'window_list_corner_radius',
 
         'coverflow_alt_tab_blur',
         'coverflow_alt_tab_pipeline_choose_row',
+        'coverflow_alt_tab_corner_radius',
 
         'hack_level',
         'debug',
@@ -42,6 +46,11 @@ export const Other = GObject.registerClass({
             this.preferences.lockscreen, this.pipelines_manager, this.pipelines_page
         );
 
+        this.preferences.lockscreen.settings.bind(
+            'corner-radius', this._lockscreen_corner_radius, 'value',
+            Gio.SettingsBindFlags.DEFAULT
+        );
+
         this.preferences.screenshot.settings.bind(
             'blur', this._screenshot_blur, 'active',
             Gio.SettingsBindFlags.DEFAULT
@@ -49,6 +58,11 @@ export const Other = GObject.registerClass({
 
         this._screenshot_pipeline_choose_row.initialize(
             this.preferences.screenshot, this.pipelines_manager, this.pipelines_page
+        );
+
+        this.preferences.screenshot.settings.bind(
+            'corner-radius', this._screenshot_corner_radius, 'value',
+            Gio.SettingsBindFlags.DEFAULT
         );
 
         this.preferences.window_list.settings.bind(
@@ -63,6 +77,10 @@ export const Other = GObject.registerClass({
             'brightness', this._window_list_brightness, 'value',
             Gio.SettingsBindFlags.DEFAULT
         );
+        this.preferences.window_list.settings.bind(
+            'corner-radius', this._window_list_corner_radius, 'value',
+            Gio.SettingsBindFlags.DEFAULT
+        );
 
         this.preferences.coverflow_alt_tab.settings.bind(
             'blur', this._coverflow_alt_tab_blur, 'active',
@@ -70,6 +88,10 @@ export const Other = GObject.registerClass({
         );
         this._coverflow_alt_tab_pipeline_choose_row.initialize(
             this.preferences.coverflow_alt_tab, this.pipelines_manager, this.pipelines_page
+        );
+        this.preferences.coverflow_alt_tab.settings.bind(
+            'corner-radius', this._coverflow_alt_tab_corner_radius, 'value',
+            Gio.SettingsBindFlags.DEFAULT
         );
 
         this.preferences.settings.bind(

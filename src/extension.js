@@ -424,6 +424,12 @@ export default class BlurMyShell extends Extension {
                 this._panel_blur.connect_to_windows_and_overview();
         });
 
+        // panel corner radius changed
+        this._settings.panel.CORNER_RADIUS_changed(() => {
+            if (this._settings.panel.BLUR && !this._settings.panel.STATIC_BLUR)
+                this._panel_blur.reset();
+        });
+
 
         // ---------- DASH TO DOCK ----------
 
@@ -463,6 +469,12 @@ export default class BlurMyShell extends Extension {
         this._settings.dash_to_dock.UNBLUR_IN_OVERVIEW_changed(() => {
             if (this._settings.dash_to_dock.BLUR)
                 this._dash_to_dock_blur.connect_to_overview();
+        });
+
+        // dash-to-dock corner radius changed
+        this._settings.dash_to_dock.CORNER_RADIUS_changed(() => {
+            if (this._settings.dash_to_dock.BLUR && !this._settings.dash_to_dock.STATIC_BLUR)
+                this._dash_to_dock_blur.change_blur_type();
         });
 
 

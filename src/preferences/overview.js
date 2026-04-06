@@ -11,10 +11,12 @@ export const Overview = GObject.registerClass({
         'overview_blur',
         'pipeline_choose_row',
         'overview_style_components',
+        'overview_corner_radius',
 
         'appfolder_blur',
         'appfolder_sigma',
         'appfolder_brightness',
+        'appfolder_corner_radius',
         'appfolder_style_dialogs'
     ],
 }, class Overview extends Adw.PreferencesPage {
@@ -38,6 +40,10 @@ export const Overview = GObject.registerClass({
             'style-components', this._overview_style_components, 'selected',
             Gio.SettingsBindFlags.DEFAULT
         );
+        this.preferences.overview.settings.bind(
+            'corner-radius', this._overview_corner_radius, 'value',
+            Gio.SettingsBindFlags.DEFAULT
+        );
 
         this.preferences.appfolder.settings.bind(
             'blur', this._appfolder_blur, 'active',
@@ -53,6 +59,10 @@ export const Overview = GObject.registerClass({
         );
         this.preferences.appfolder.settings.bind(
             'style-dialogs', this._appfolder_style_dialogs, 'selected',
+            Gio.SettingsBindFlags.DEFAULT
+        );
+        this.preferences.appfolder.settings.bind(
+            'corner-radius', this._appfolder_corner_radius, 'value',
             Gio.SettingsBindFlags.DEFAULT
         );
     }

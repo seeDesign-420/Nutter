@@ -14,6 +14,7 @@ export const KEYS = [
             { type: Type.B, name: "blur" },
             { type: Type.S, name: "pipeline" },
             { type: Type.I, name: "style-components" },
+            { type: Type.I, name: "corner-radius" },
         ]
     },
     {
@@ -22,6 +23,7 @@ export const KEYS = [
             { type: Type.I, name: "sigma" },
             { type: Type.D, name: "brightness" },
             { type: Type.I, name: "style-dialogs" },
+            { type: Type.I, name: "corner-radius" },
         ]
     },
     {
@@ -36,6 +38,7 @@ export const KEYS = [
             { type: Type.B, name: "override-background" },
             { type: Type.I, name: "style-panel" },
             { type: Type.B, name: "override-background-dynamically" },
+            { type: Type.I, name: "corner-radius" },
         ]
     },
     {
@@ -48,6 +51,7 @@ export const KEYS = [
             { type: Type.B, name: "unblur-in-overview" },
             { type: Type.B, name: "override-background" },
             { type: Type.I, name: "style-dash-to-dock" },
+            { type: Type.I, name: "corner-radius" },
         ]
     },
     {
@@ -61,12 +65,14 @@ export const KEYS = [
             { type: Type.B, name: "enable-all" },
             { type: Type.AS, name: "whitelist" },
             { type: Type.AS, name: "blacklist" },
+            { type: Type.I, name: "corner-radius" },
         ]
     },
     {
         component: "lockscreen", schemas: [
             { type: Type.B, name: "blur" },
             { type: Type.S, name: "pipeline" },
+            { type: Type.I, name: "corner-radius" },
         ]
     },
     {
@@ -75,18 +81,21 @@ export const KEYS = [
             { type: Type.S, name: "pipeline" },
             { type: Type.I, name: "sigma" },
             { type: Type.D, name: "brightness" },
+            { type: Type.I, name: "corner-radius" },
         ]
     },
     {
         component: "coverflow-alt-tab", schemas: [
             { type: Type.B, name: "blur" },
             { type: Type.S, name: "pipeline" },
+            { type: Type.I, name: "corner-radius" },
         ]
     },
     {
         component: "screenshot", schemas: [
             { type: Type.B, name: "blur" },
             { type: Type.S, name: "pipeline" },
+            { type: Type.I, name: "corner-radius" },
         ]
     },
     {
